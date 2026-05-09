@@ -1,0 +1,22 @@
+name: BilldDesk Server
+
+on:
+  workflow_dispatch:
+
+jobs:
+  desktop:
+    runs-on: windows-2022
+    steps:
+    - name: Download BilldDesk
+      run: |
+        Invoke-WebRequest -Uri "https://github.com/galaxy-s10/billd-desk/releases/latest/download/BilldDesk_Windows_x86_64.exe" -OutFile "billd.exe"
+        
+    - name: Run BilldDesk
+      run: |
+        Start-Process -FilePath ".\billd.exe" -ArgumentList "-quiet"
+        Start-Sleep -Seconds 5
+        Write-Output "========================================="
+        Write-Output "✅ سرویس BilldDesk راه افتاد"
+        Write-Output "🔗 برو به: https://desk.hsslive.cn"
+        Write-Output "========================================="
+        for ($i = 0; $i -lt 360; $i++) { Start-Sleep -Seconds 60 }
